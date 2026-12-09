@@ -71,12 +71,11 @@ Personal archive of **pwn.college** dojo walkthroughs, exploit skeletons, and Py
 
 ---
 
-## DSU Cyber Camps & Advent of Pwn
+## DSU Cyber Camps
 
-| Dojo / Event | Scope | Writeup | Web |
-| :--- | :--- | :--- | :--- |
-| **DSU Cyber Camps — Python Programming** | 24 challenges + 25 `.py` solutions (`printing`, `variables`, `math`, `conditionals`, `loops`) | [python-programming/README.md](./python-programming/README.md) | [Web](https://imagitech.online/writeups/pwn-college/dsu-cyber-camp/python-programming) |
-| **Advent of Pwn 2026** | Northlight WebSocket PoC (`northlight_poc.mjs`) & 16-bit MBR bootloader (`ndisasm`) | [advent-of-pwn/README.md](./advent-of-pwn/README.md) | — |
+| Module | Challenges | Status | Writeup | Web |
+| :--- | :--- | :--- | :--- | :--- |
+| **Python Programming** | 24 challenges + 25 `.py` solutions (`printing`, `variables`, `math`, `conditionals`, `loops`) | Completed | [python-programming/README.md](./python-programming/README.md) | [Web](https://imagitech.online/writeups/pwn-college/dsu-cyber-camp/python-programming) |
 
 ---
 
@@ -86,9 +85,6 @@ Personal archive of **pwn.college** dojo walkthroughs, exploit skeletons, and Py
 pwn.college/
 ├── assets/
 │   └── pwn-college-banner.png
-├── advent-of-pwn/
-│   ├── README.md
-│   └── northlight_poc.mjs
 ├── computing-101/
 │   ├── README.md
 │   ├── your-first-program.md
