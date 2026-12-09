@@ -22,6 +22,7 @@ Every service you interact with over a network is just bytes moving across a soc
 | **monitor-2**          | Capturing fragmented flags across network packets with `tcpdump` / Wireshark |
 | **sniffing-cookies**   | Sniffing session cookies from HTTP traffic and replaying to `/flag`   |
 | **network-config**     | Adding secondary IPs with `ip addr` to intercept host-specific traffic |
+| **firewall**           | Inspecting and modifying `iptables` `INPUT`/`OUTPUT` rules             |
 
 > [!NOTE]
 > **Lab Topology**
@@ -358,3 +359,23 @@ pwn.college{coJv…3EzW}
 - `-v`: Verbose output.
 - `-n`: Don't perform DNS lookups.
 - `-p`: Specify the listening port.
+
+---
+
+## Firewall (`iptables`)
+
+Inspecting active `iptables` filter rules (`INPUT`/`OUTPUT`), deleting restrictive rules by index, and inserting an explicit `ACCEPT` rule at rule `1` so outbound connections to `10.0.0.2:31337` succeed:
+
+```bash
+# Inspect active chains and packet counters
+iptables -L -v
+
+# Remove blocking rule by index or add targeted rule
+iptables -D INPUT 1
+
+# Allow outbound TCP traffic to 10.0.0.2:31337 at the top of OUTPUT
+iptables -I OUTPUT 1 -p tcp -d 10.0.0.2 --dport 31337 -j ACCEPT
+
+# Connect and retrieve flag
+nc 10.0.0.2 31337
+```
